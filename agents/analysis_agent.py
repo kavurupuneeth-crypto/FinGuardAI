@@ -1,5 +1,4 @@
 def analyze_finances(data):
-    """Calculates financial metrics and stock trends"""
     income = data['income']
     emi = data['emi']
     expenses = data['expenses']
