@@ -26,7 +26,8 @@ if st.button("🔍 Analyze My Finances", use_container_width=True):
         st.error("Please enter a valid income greater than 0.")
     else:
         stock_prices = parse_stock_prices(stock_input) if stock_input else []
-        report = run_financial_analysis(income, emi, expenses, stock_prices)
+        with st.spinner("🤖 Analyzing your finances with AI..."):
+            report = run_financial_analysis(income, emi, expenses, stock_prices, use_ai=True)
 
         summary = report['financial_summary']
         risk = report['risk_assessment']
@@ -66,3 +67,10 @@ if st.button("🔍 Analyze My Finances", use_container_width=True):
         st.subheader("✅ Suggestions")
         for suggestion in report['suggestions']:
             st.success(f"• {suggestion}")
+
+        st.divider()
+
+        # --- AI Detailed Report ---
+        if 'ai_report' in report:
+            st.subheader("🤖 AI Detailed Report")
+            st.markdown(report['ai_report'])
